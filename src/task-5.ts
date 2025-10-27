@@ -1,12 +1,19 @@
 
-function logStatus(status: "loading" | "success" | "error" ): void {
-  if (status === "loading") {
-    console.log("Loading...");
-  } else if (status === "success") {
-    console.log("Success!");
-  } else if (status === "error") {
-    console.log("Something went wrong");
-  }
+interface User {
+  name: string,
+  age: number
 }
 
-logStatus("loading");
+interface UserRole extends User {
+  isAdmin: boolean
+}
+
+function createUser({name, age} : User) :UserRole {
+ return {
+     name,
+     age,
+     isAdmin: false
+ };
+}
+
+createUser({ name: "Alice", age: 30 });
